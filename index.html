@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCKPS AP Session 1 Feedback | TNTP</title>
+<style>
+:root{--mint:#E2EDDC;--gray:#F0EFEB;--white:#FFFFFF;--black:#222222;--navy:#00355F;--green:#3F8A6A;--dkgreen:#346F55;--red:#C21943;--yellow:#FFE47A;--pink:#FFDCC9;--moss:#8FB09D;--charcoal:#4A4A4A;--sky:#81D3EB;
+--head:"Halyard Display","Franklin Gothic Medium","Libre Franklin",Arial,sans-serif;--serif:"Zangezi",Georgia,serif;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray);color:var(--black);font-family:Arial,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.2}
+a{color:#346F55;text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:28px;padding-bottom:30px;position:relative;z-index:1}
+.wordmark{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:2px;display:inline-block;border:2px solid #fff;padding:2px 10px;margin-bottom:18px}
+header h1{font-size:34px;max-width:70%}
+.sub{font-size:17px;margin-top:6px}
+.meta{margin-top:10px;font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.meta span{background:#fff;color:var(--navy);border-radius:999px;padding:3px 12px;font-weight:700}
+.accent{position:absolute;right:-30px;top:-30px;width:300px;height:220px;z-index:0}
+.filters{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:0 0 14px 14px}
+.filters .wrap{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.filters label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--charcoal);gap:3px}
+select,input[type=search]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #8a8a8a;border-radius:8px;background:#fff;color:var(--black);min-width:190px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:7px 14px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible,th button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.spacer{flex:1}
+.status{font-size:13px;color:var(--charcoal);align-self:center}
+main{padding:22px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:16px 16px 14px;border-top:6px solid var(--navy)}
+.kpi:nth-child(2){border-top-color:var(--green)}.kpi:nth-child(3){border-top-color:var(--yellow)}.kpi:nth-child(4){border-top-color:var(--red)}.kpi:nth-child(5){border-top-color:var(--sky)}
+.kpi .cap{font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:700;color:var(--charcoal)}
+.kpi .num{font-family:var(--serif);font-size:42px;line-height:1.1;color:var(--navy);margin:4px 0 2px}
+.kpi .num small{font-size:18px;color:var(--charcoal)}
+.kpi .note{font-size:13px;color:var(--charcoal)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:8px 18px;font-weight:700;font-family:var(--head)}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:20px;color:var(--navy);margin-bottom:4px}
+.card h3{font-size:17px;color:var(--navy);margin-bottom:6px}
+.desc{font-size:13.5px;color:var(--charcoal);margin:0 0 12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
+svg text{font-family:Arial,sans-serif}
+.insights{background:var(--mint)}
+.insights ol{margin:8px 0 0;padding-left:22px}
+.insights li{margin-bottom:8px}
+.warn{display:inline-block;background:var(--pink);color:var(--black);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+.callout{background:var(--mint);border-left:6px solid var(--green);border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #ddd;vertical-align:top}
+th{background:var(--navy);color:#fff;font-family:var(--head);position:sticky;top:0}
+th button{background:none;border:0;color:#fff;font-weight:700;padding:0;text-align:left}
+tbody tr:nth-child(even){background:#FAFAF8}
+.tblwrap{overflow:auto;max-height:70vh;border-radius:10px}
+.cell{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:2px 6px;font-weight:700}
+.theme{border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.theme-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.theme-head h3{flex:1;margin:0}
+.bar{height:12px;background:var(--gray);border-radius:999px;overflow:hidden;flex:0 0 120px}
+.bar span{display:block;height:100%;background:var(--green)}
+.count{font-family:var(--serif);font-size:24px;color:var(--navy);min-width:68px;text-align:right}
+blockquote{font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0;padding:6px 0 6px 16px;border-left:5px solid var(--yellow);color:var(--black)}
+blockquote cite{display:block;font-family:Arial,sans-serif;font-size:12px;font-style:normal;color:var(--charcoal);margin-top:4px}
+.tag{display:inline-block;background:var(--mint);color:var(--black);border-radius:999px;padding:0 8px;font-size:11.5px;margin:3px 4px 0 0}
+.empty{padding:30px;text-align:center;color:var(--charcoal);font-weight:700}
+#tip{position:fixed;z-index:50;max-width:340px;background:var(--black);color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;pointer-events:none;display:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dkgreen);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;display:none;z-index:60}
+footer{background:var(--navy);color:#fff;text-align:center;padding:18px;font-family:var(--head);font-weight:700}
+.notes{font-size:13px;color:var(--charcoal)}
+.notes li{margin-bottom:4px}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}header h1{max-width:100%;font-size:28px}.accent{opacity:1;width:200px}}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.wrap{padding:0 14px}select{min-width:150px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <svg class="accent" viewBox="0 0 300 220" aria-hidden="true" focusable="false">
+	<circle cx="210" cy="90" r="80" fill="#FFE47A"/>
+	<path d="M110 220 A100 100 0 0 1 310 220 Z" fill="#C21943"/>
+	<circle cx="120" cy="60" r="34" fill="#81D3EB"/>
+  </svg>
+  <div class="wrap">
+	<div class="wordmark">TNTP</div>
+	<h1>KCKPS AP Session 1 Feedback</h1>
+	<div class="sub">Kansas City Kansas Public Schools &middot; Instructional Leader Session Feedback Survey</div>
+	<div class="meta"><span>December 9, 2026</span><span id="hdrTotal"></span></div>
+  </div>
+</header>
+<div class="filters" role="region" aria-label="Filters">
+  <div class="wrap">
+	<label for="fSchool">School<select id="fSchool"></select></label>
+	<label for="fRefl">Reflection Rating<select id="fRefl"></select></label>
+	<label for="fGL">Grade-Level Work Rating<select id="fGL"></select></label>
+	<button type="button" class="btn ghost" id="reset">Reset</button>
+	<span class="status" id="status" aria-live="polite"></span>
+	<span class="spacer"></span>
+	<button type="button" class="btn" id="copy">Copy Insights</button>
+  </div>
+</div>
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+	<button type="button" class="tab" role="tab" aria-selected="true" aria-controls="p-exec" id="t-exec">Executive Summary</button>
+	<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-cond" id="t-cond">Conditions Deep Dive</button>
+	<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-school" id="t-school">By School</button>
+	<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-themes" id="t-themes">Themes &amp; Voices</button>
+	<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-all" id="t-all">All Responses</button>
+  </div>
+  <section class="panel active" id="p-exec" role="tabpanel" aria-labelledby="t-exec">
+	<div class="card insights">
+  	<h2>Key Insights</h2>
+  	<ol id="insights"></ol>
+	</div>
+	<div class="card">
+  	<h2>How Present Are the Conditions for Consistent, High-Quality Instruction?</h2>
+  	<p class="desc">Leaders rated how often each condition is present in their school. The number at the end of each bar is the share who answered Most of the Time or Always. Hover a label for the full survey item.</p>
+  	<div class="legend" id="lgCond"></div>
+  	<div id="chCond"></div>
+	</div>
+	<div class="grid2">
+  	<div class="card">
+    	<h2>Meaningful Opportunities to Reflect</h2>
+    	<p class="desc">&ldquo;Today there were meaningful opportunities for me to reflect on my role as an instructional leader.&rdquo; Rated 1 to 5 (5 is highest).</p>
+    	<div id="chRefl"></div>
+  	</div>
+  	<div class="card">
+    	<h2>Average Score by Condition</h2>
+    	<p class="desc">Scale: Never = 1, Sometimes = 2, Most of the Time = 3, Always = 4. The dashed line marks 3 (Most of the Time).</p>
+    	<div id="chAvg"></div>
+  	</div>
+	</div>
+  </section>
+  <section class="panel" id="p-cond" role="tabpanel" aria-labelledby="t-cond">
+	<div class="card">
+  	<h2>Every Response at a Glance</h2>
+  	<p class="desc">Each row is one leader. Each block is one rating, colored by how present that condition is. Rows are sorted from strongest to weakest overall conditions profile.</p>
+  	<div class="legend" id="lgHeat"></div>
+  	<div id="chHeat"></div>
+	</div>
+	<div class="grid2">
+  	<div class="card">
+    	<h2>How Many Conditions Are Strongly Present?</h2>
+    	<p class="desc">Number of the five conditions each leader rated Most of the Time or Always.</p>
+    	<div id="chHist"></div>
+  	</div>
+  	<div class="card">
+    	<h2>Reflection Rating and Conditions Profile</h2>
+    	<p class="desc">Average conditions score (1 to 4) for leaders grouped by their reflection rating. Groups under 5 responses are flagged.</p>
+    	<div id="chReflCond"></div>
+  	</div>
+	</div>
+  </section>
+  <section class="panel" id="p-school" role="tabpanel" aria-labelledby="t-school">
+	<div class="card">
+  	<h2>Results by School</h2>
+  	<p class="desc">Condition columns show the average on the 1 to 4 scale. Every school has fewer than 5 responses, so treat school-level results as individual perspectives, not school patterns.</p>
+  	<div class="tblwrap" id="schoolTbl"></div>
+	</div>
+  </section>
+  <section class="panel" id="p-themes" role="tabpanel" aria-labelledby="t-themes">
+	<div class="callout">Themes were coded by hand from the two open-ended questions. A response can fall under more than one theme, so counts add up to more than the number of responses. Quotes are copied exactly from the data, including original spelling.</div>
+	<div class="grid2">
+  	<div class="card">
+    	<h2>What Landed: Takeaways</h2>
+    	<p class="desc">&ldquo;What are your takeaways from today's discussion?&rdquo;</p>
+    	<div id="thTake"></div>
+  	</div>
+  	<div class="card">
+    	<h2>What Leaders Need: Support Requests</h2>
+    	<p class="desc">&ldquo;What support do you need as an instructional leader to create more consistent access to grade-appropriate assignments and high-quality instruction?&rdquo;</p>
+    	<div id="thNeed"></div>
+  	</div>
+	</div>
+  </section>
+  <section class="panel" id="p-all" role="tabpanel" aria-labelledby="t-all">
+	<div class="card">
+  	<h2>All Responses</h2>
+  	<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 12px">
+    	<label for="search" class="desc" style="margin:0;font-weight:700">Search</label>
+    	<input type="search" id="search" placeholder="Search any text">
+    	<span class="status" id="tblCount" aria-live="polite"></span>
+  	</div>
+  	<div class="tblwrap" id="allTbl"></div>
+  	<p class="desc" style="margin-top:10px">Email addresses from the form are intentionally left out of this page. School names were standardized for filtering (for example, &ldquo;JC Harmon&rdquo; and &ldquo;Harmon&rdquo; both appear as J.C. Harmon High School); the original entry is shown in the School as Entered column.</p>
+	</div>
+  </section>
+  <div class="card">
+	<h3>About This Data</h3>
+	<ul class="notes">
+  	<li>Source: KCKPS AP Session 1 Feedback Form (Responses), 25 responses submitted on December 9, 2026.</li>
+  	<li>The form did not collect role, content area, or session day, so those breakdowns are not shown.</li>
+  	<li>The reflection item is a 1 to 5 rating. The form export does not include the labels for each number.</li>
+	</ul>
+  </div>
+</main>
+<footer>Prepared by TNTP.</footer>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var DATA = {"R": [{"id": 1, "ts": "2026-12-09T14:18:03", "raw": "Gloria Willis Middle School", "school": "Gloria Willis Middle School", "refl": 3, "c": [2, 1, 3, 2, 2], "take": "We are at a point that we are accountable in all areas to promote equitable education.", "need": "Collaboration with colleagues to see we are on the same page."}, {"id": 2, "ts": "2026-12-09T14:20:27", "raw": "JC Harmon", "school": "J.C. Harmon High School", "refl": 5, "c": [2, 1, 2, 3, 2], "take": "HQIM is important for our students success and future endeavors", "need": "I need more one on one admin training on areas I don’t know."}, {"id": 3, "ts": "2026-12-09T14:21:06", "raw": "Sumner", "school": "Sumner Academy", "refl": 5, "c": [2, 2, 2, 2, 2], "take": "Quantity of work does not equal quality.", "need": "More time for evaluations"}, {"id": 4, "ts": "2026-12-09T14:21:29", "raw": "Eisenhower", "school": "Eisenhower", "refl": 5, "c": [1, 2, 1, 1, 1], "take": "Our students are not doing most of the thinking in our classrooms. Our teachers are and then our students cannot meet the grade-level standards because of it.", "need": "I am looking forward to the session on giving good feedback to teachers."}, {"id": 5, "ts": "2026-12-09T14:21:41", "raw": "Douglass/Banneker", "school": "Douglass/Banneker", "refl": 4, "c": [1, 2, 1, 2, 2], "take": "Students need exposure and access to grade level content", "need": "Time with my supervising principal to collaborate and plan"}, {"id": 6, "ts": "2026-12-09T14:21:44", "raw": "Eisenhower", "school": "Eisenhower", "refl": 5, "c": [1, 1, 1, 1, 0], "take": "HQIM and every student receiving grade appropriate instruction", "need": "Traditional guidance for teacher."}, {"id": 7, "ts": "2026-12-09T14:21:46", "raw": "JC Harmon", "school": "J.C. Harmon High School", "refl": 4, "c": [1, 1, 1, 1, 1], "take": "That having high expectations to help bridge the learning gap closes the gap faster.", "need": "Incorporating them into the instructional day where staff doesn’t take off and miss the learning."}, {"id": 8, "ts": "2026-12-09T14:22:23", "raw": "Caruthers", "school": "Caruthers", "refl": 4, "c": [1, 2, 1, 1, 1], "take": "High expectations and access to grade level materials for ALL students", "need": "I'm new to the building and not working much with Gen Ed so I really can't speak to most of this yet"}, {"id": 9, "ts": "2026-12-09T14:22:24", "raw": "Central Middle School", "school": "Central Middle School", "refl": 5, "c": [1, 1, 1, 1, 0], "take": "We are on the right path, but we need to increase our walk through, feedback, and teacher internalization of lessons.", "need": "I need to be more familiar with the curriculums"}, {"id": 10, "ts": "2026-12-09T14:22:29", "raw": "F.L. Schlagle", "school": "F.L. Schlagle High School", "refl": 5, "c": [0, 0, 1, 1, 0], "take": "We do not provide Equitable Access of Learning in our school.", "need": "A shift in PLC to focus on instructional routines and consistency of feedback in instruction."}, {"id": 11, "ts": "2026-12-09T14:23:03", "raw": "Sumner Academy", "school": "Sumner Academy", "refl": 4, "c": [2, 1, 1, 1, 1], "take": "We need to be more accountable for the work that is bring done by students and ensuring that the work is high quality.", "need": "The access is there. Holding everyone accountable and doing it with fidelity and keeping the expectations high is the support, which is the culture shift we are trying to make in the district."}, {"id": 12, "ts": "2026-12-09T14:23:12", "raw": "JC Harmon High School", "school": "J.C. Harmon High School", "refl": 5, "c": [1, 1, 1, 2, 2], "take": "For every teacher to use HQIM to provide equitable access to learning. One aspect of the three legged stool", "need": "I would like to invite you to PLC to address the importance of using HQIM"}, {"id": 13, "ts": "2026-12-09T14:23:14", "raw": "Harmon", "school": "J.C. Harmon High School", "refl": 4, "c": [1, 2, 1, 2, 2], "take": "Clear expectations, consistency, and regular accountability", "need": "Expectations for use of GVC and HQIM."}, {"id": 14, "ts": "2026-12-09T14:24:16", "raw": "Carl B Bruce MS", "school": "Carl B. Bruce Middle School", "refl": 4, "c": [1, 2, 2, 2, 1], "take": "We have a lot of work to get teachers to the point where they are pushing students in grade-level work.  Engagement, ownership and grade-level assignments are not where they should be.", "need": "None that I can think of at this moment"}, {"id": 15, "ts": "2026-12-09T14:24:21", "raw": "West Park", "school": "West Park", "refl": 3, "c": [1, 2, 1, 1, 1], "take": "Opportunity Myth", "need": "An Instructional Coach to help support teachers in creating consistencies among the domains of strong instruction"}, {"id": 16, "ts": "2026-12-09T14:24:21", "raw": "Washington High", "school": "Washington High", "refl": 4, "c": [1, 2, 1, 1, 1], "take": "It was great to see the three legged stool of HQIM, Do Nows, and Exit Tickets being spread across the district.", "need": "Teachers mainly seem to be using the HQIMs as far as I've seen it, but the instruction part is needed to focus on.  We are starting to norm observations and doing more regular walkthroughs with data documented for each classroom visit."}, {"id": 17, "ts": "2026-12-09T14:25:52", "raw": "Silver City Elementary", "school": "Silver City Elementary", "refl": 4, "c": [1, 2, 1, 2, 1], "take": "Are we excelerating or remediating student learning? How can we ensure equity and access to learning for our students? It starts with us as instructional leaders to hold teachers accountable with their HQIM, grade level content assignments, collaboration, and reinforcement. I appreciate this PD today!", "need": "How do I/we build the capacity within the opportunity makers of the school who are on the leadership team, in order to enact the trajectory-change within our school?"}, {"id": 18, "ts": "2026-12-09T14:26:31", "raw": "Rosedale MS", "school": "Rosedale Middle School", "refl": 4, "c": [1, 2, 2, 2, 1], "take": "“Hold the floor” and make sure “the floor” is grade level appropriate.", "need": "I feel I am getting that support more now in my current role, and know that the forthcoming PDs on collecting quality evidence and providing quality feedback both will fill in some gaps I have. The biggest area that draws me away from my time in classrooms is dealing with Special Education issues. When I’m having to help with distressed students due to inappropriate staffing, that takes away from time in classrooms and PLCs."}, {"id": 19, "ts": "2026-12-09T14:27:43", "raw": "Welborn Elementary", "school": "Welborn Elementary", "refl": 3, "c": [1, 2, 1, 2, 2], "take": "Using the leadership actions consistently and lean in to doing consistent walkthroughs and providing direct and consistent feedback to teachers that supports this work.", "need": "I think seeing leadership in action and how leaders support teachers in high expectations and using grade level assignemtns- I want to see specific examples"}, {"id": 20, "ts": "2026-12-09T14:28:11", "raw": "Stony Point North", "school": "Stony Point North", "refl": 5, "c": [1, 2, 1, 1, 1], "take": "We need to continue to reinforce using grade level assignments and working to help teachers understand the standard and teach toward mastery.", "need": "Time to get into classrooms and work with teachers to better support their kids in their learning. Helping to make things easier to work with teachers, such as sending the walkthrough feedback to teachers would help in saving an extra step."}, {"id": 21, "ts": "2026-12-09T14:29:45", "raw": "Rosedale MS", "school": "Rosedale Middle School", "refl": 5, "c": [1, 2, 3, 2, 1], "take": "Student can do grade-level work, with supports when and as needed! Also learning about the domains of instruction: Culture of Learning, Grade-Level Content, Instructional Practices, and Student Ownership.", "need": "Providing my teachers with the supports and feedback to help my teachers lean more into these areas for the benefit of all our students."}, {"id": 22, "ts": "2026-12-09T14:30:10", "raw": "M.E. Pearson Elementary School", "school": "M.E. Pearson Elementary School", "refl": 4, "c": [2, 2, 2, 1, 1], "take": "How do I ensure equity of access in building? Over modeling is loving them to their lowest. My job is to level set every classroom's instruction so every student learns through a system of accountability.", "need": "I need to challenge more teachers around the decisions being made about assignments and acceptable responses/answers. There should not be a discrepancy between classrooms and right now there are.  I would love to do the observation work in my classrooms at my building. I know it would change practices."}, {"id": 23, "ts": "2026-12-09T14:30:52", "raw": "Hazel Grove", "school": "Hazel Grove", "refl": 5, "c": [2, 2, 1, 1, 1], "take": "My biggest takeaway is that providing students with access to grade-level instruction requires more than simply following the adopted curriculum. We have to be intentional about how teachers scaffold instruction without lowering expectations. As instructional leaders, we must also establish clear expectations, provide meaningful feedback, and ensure that students receive consistent, high-quality instruction regardless of whose classroom they are in.", "need": "I would appreciate continued opportunities to strengthen my understanding of our adopted curricula, particularly CKLA, so I can better support teachers through lesson internalization, classroom walkthroughs, and meaningful feedback. I would also benefit from seeing examples of effective instructional leadership practices in other buildings.  Additionally, I would appreciate guidance on balancing grade-level instruction with targeted intervention for students who have significant foundational skill gaps. I want to ensure that we are maintaining high expectations while addressing the individual needs of our students."}, {"id": 24, "ts": "2026-12-09T14:32:09", "raw": "F L Schlagle High School", "school": "F.L. Schlagle High School", "refl": 5, "c": [1, 1, 2, 2, 2], "take": "Gaining strong understanding of differences of Grade Level / Grade Appropriate", "need": "We have access, its the getting teachers to commit to the curriculum with fidelity"}, {"id": 25, "ts": "2026-12-09T14:35:08", "raw": "Carl Bruce Middle School", "school": "Carl B. Bruce Middle School", "refl": 5, "c": [1, 2, 2, 2, 2], "take": "I enjoyed getting clarity about the opportunity myth and how as a leader I can help my building work towards having higher expectations for our students, putting grade level work in front of them consistently and ultimately becoming an opportunity maker for our students at Carl Bruce Middle School. I also am reflecting on my ability to give good feedback to my teachers and will be working on my skill set to I can best support them to give the quality instruction our students deserve.", "need": "Consistent feedback on how I can improve as a leader in the area of improving instruction."}], "TAKE": [{"name": "Grade-level work for every student", "ids": [4, 5, 6, 8, 14, 18, 20, 21, 23, 24, 25], "quotes": [{"id": 5, "text": "Students need exposure and access to grade level content"}, {"id": 18, "text": "“Hold the floor” and make sure “the floor” is grade level appropriate."}, {"id": 21, "text": "Student can do grade-level work, with supports when and as needed!"}]}, {"name": "Equity of access", "ids": [1, 10, 12, 17, 22], "quotes": [{"id": 10, "text": "We do not provide Equitable Access of Learning in our school."}, {"id": 22, "text": "How do I ensure equity of access in building?"}, {"id": 1, "text": "We are at a point that we are accountable in all areas to promote equitable education."}]}, {"name": "High expectations", "ids": [7, 8, 22, 23, 25], "quotes": [{"id": 7, "text": "That having high expectations to help bridge the learning gap closes the gap faster."}, {"id": 23, "text": "We have to be intentional about how teachers scaffold instruction without lowering expectations."}, {"id": 22, "text": "Over modeling is loving them to their lowest."}]}, {"name": "Accountability and consistency", "ids": [1, 11, 13, 17, 22], "quotes": [{"id": 13, "text": "Clear expectations, consistency, and regular accountability"}, {"id": 11, "text": "We need to be more accountable for the work that is bring done by students and ensuring that the work is high quality."}, {"id": 22, "text": "My job is to level set every classroom's instruction so every student learns through a system of accountability."}]}, {"name": "HQIM and curriculum", "ids": [2, 6, 12, 16, 17], "quotes": [{"id": 2, "text": "HQIM is important for our students success and future endeavors"}, {"id": 12, "text": "For every teacher to use HQIM to provide equitable access to learning."}]}, {"name": "Student thinking and quality of work", "ids": [3, 4, 11, 14, 22], "quotes": [{"id": 3, "text": "Quantity of work does not equal quality."}, {"id": 4, "text": "Our students are not doing most of the thinking in our classrooms."}, {"id": 14, "text": "Engagement, ownership and grade-level assignments are not where they should be."}]}, {"name": "Session frameworks (Opportunity Myth, three-legged stool, domains)", "ids": [12, 15, 16, 21, 25], "quotes": [{"id": 16, "text": "It was great to see the three legged stool of HQIM, Do Nows, and Exit Tickets being spread across the district."}, {"id": 21, "text": "Also learning about the domains of instruction: Culture of Learning, Grade-Level Content, Instructional Practices, and Student Ownership."}]}, {"name": "Walkthroughs and feedback", "ids": [9, 19, 23, 25], "quotes": [{"id": 9, "text": "We are on the right path, but we need to increase our walk through, feedback, and teacher internalization of lessons."}, {"id": 19, "text": "Using the leadership actions consistently and lean in to doing consistent walkthroughs and providing direct and consistent feedback to teachers that supports this work."}]}], "NEED": [{"name": "Time in classrooms and with colleagues", "ids": [1, 3, 5, 7, 18, 20], "quotes": [{"id": 5, "text": "Time with my supervising principal to collaborate and plan"}, {"id": 20, "text": "Time to get into classrooms and work with teachers to better support their kids in their learning."}, {"id": 18, "text": "The biggest area that draws me away from my time in classrooms is dealing with Special Education issues."}]}, {"name": "Feedback and observation skills and tools", "ids": [4, 16, 18, 20, 21, 22], "quotes": [{"id": 4, "text": "I am looking forward to the session on giving good feedback to teachers."}, {"id": 16, "text": "We are starting to norm observations and doing more regular walkthroughs with data documented for each classroom visit."}, {"id": 22, "text": "I would love to do the observation work in my classrooms at my building. I know it would change practices."}]}, {"name": "Curriculum knowledge and expectations", "ids": [9, 12, 13, 23, 24], "quotes": [{"id": 9, "text": "I need to be more familiar with the curriculums"}, {"id": 13, "text": "Expectations for use of GVC and HQIM."}, {"id": 24, "text": "We have access, its the getting teachers to commit to the curriculum with fidelity"}]}, {"name": "Coaching and capacity building", "ids": [2, 15, 17, 25], "quotes": [{"id": 2, "text": "I need more one on one admin training on areas I don’t know."}, {"id": 15, "text": "An Instructional Coach to help support teachers in creating consistencies among the domains of strong instruction"}, {"id": 25, "text": "Consistent feedback on how I can improve as a leader in the area of improving instruction."}]}, {"name": "Accountability and fidelity", "ids": [11, 22, 24], "quotes": [{"id": 11, "text": "Holding everyone accountable and doing it with fidelity and keeping the expectations high is the support, which is the culture shift we are trying to make in the district."}, {"id": 22, "text": "I need to challenge more teachers around the decisions being made about assignments and acceptable responses/answers."}]}, {"name": "Models and examples of strong practice", "ids": [19, 23], "quotes": [{"id": 19, "text": "I want to see specific examples"}, {"id": 23, "text": "I would also benefit from seeing examples of effective instructional leadership practices in other buildings."}]}, {"name": "PLC focus and structures", "ids": [10, 12], "quotes": [{"id": 10, "text": "A shift in PLC to focus on instructional routines and consistency of feedback in instruction."}, {"id": 12, "text": "I would like to invite you to PLC to address the importance of using HQIM"}]}, {"name": "No specific need named yet", "ids": [8, 14], "quotes": [{"id": 14, "text": "None that I can think of at this moment"}, {"id": 8, "text": "I'm new to the building and not working much with Gen Ed so I really can't speak to most of this yet"}]}]};
+var R = DATA.R, TAKE = DATA.TAKE, NEED = DATA.NEED;
+var TOTAL = R.length;
+var REFL_Q = "Today there were meaningful opportunities for me to reflect on my role as an instructional leader.";
+var COND_PREFIX = "Conditions for Consistent, High Quality Instruction: How present are these in your school? ";
+var COND = [
+  {s:"Grade-level work for every student", f:"Every student works on grade-level work, with varying degrees of support and scaffolding as needed"},
+  {s:"Teachers use adopted curriculum", f:"Most teachers use the adopted curriculum most of the time."},
+  {s:"Walkthroughs with focused feedback", f:"Leaders do regular, non-evaluative classroom walk-throughs and provide focused feedback."},
+  {s:"Leaders reinforce core practices", f:"Leaders name and reinforce foundational instructional practices to minimize variation between classrooms."},
+  {s:"Teams commit to student actions", f:"In team meetings, teachers commit to concrete actions for individual students."}
+];
+var CLAB = ["Never","Sometimes","Most of the Time","Always"];
+var CCOL = ["#C21943","#FFDCC9","#8FB09D","#346F55"];
+var CTXT = ["#FFFFFF","#222222","#222222","#FFFFFF"];
+var RLAB = ["1","2","3","4","5"];
+var RCOL = ["#C21943","#FFDCC9","#4A4A4A","#8FB09D","#346F55"];
+var RTXT = ["#FFFFFF","#222222","#FFFFFF","#222222","#FFFFFF"];
+var $ = function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function pct(a,b){return b? Math.round(100*a/b) : 0;}
+function avg(arr){if(!arr.length)return null;var t=0;for(var i=0;i<arr.length;i++)t+=arr[i];return t/arr.length;}
+function f1(x){return x===null? "n/a" : x.toFixed(1);}
+function f2(x){return x===null? "n/a" : x.toFixed(2);}
+function sumC(r){return r.c.reduce(function(a,b){return a+b+1;},0)/5;}
+function nStrong(r){return r.c.filter(function(v){return v>=2;}).length;}
+function plural(n,w){return n+" "+w+(n===1?"":"s");}
+/* ---------- filters ---------- */
+var schools = Array.from(new Set(R.map(function(r){return r.school;}))).sort();
+function fillSelect(el, opts){el.innerHTML = opts.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join("");}
+fillSelect($("fSchool"), [["all","All schools ("+schools.length+")"]].concat(schools.map(function(s){return [s, s+" ("+R.filter(function(r){return r.school===s;}).length+")"];})));
+var rvals = Array.from(new Set(R.map(function(r){return r.refl;}))).sort().reverse();
+fillSelect($("fRefl"), [["all","All ratings"]].concat(rvals.map(function(v){return [String(v), v+" ("+R.filter(function(r){return r.refl===v;}).length+")"];})));
+var gvals = Array.from(new Set(R.map(function(r){return r.c[0];}))).sort().reverse();
+fillSelect($("fGL"), [["all","All ratings"]].concat(gvals.map(function(v){return [String(v), CLAB[v]+" ("+R.filter(function(r){return r.c[0]===v;}).length+")"];})));
+$("fGL").parentNode.title = COND_PREFIX + COND[0].f;
+function filtered(){
+  var s=("fSchool").value,rf=("fRefl").value, gl=$("fGL").value;
+  return R.filter(function(r){
+	return (s==="all"||r.school===s) && (rf==="all"||String(r.refl)===rf) && (gl==="all"||String(r.c[0])===gl);
+  });
+}
+/* ---------- tooltip ---------- */
+var tip=$("tip");
+document.addEventListener("mousemove",function(e){
+  var t=e.target.closest ? e.target.closest("[data-tip]") : null;
+  if(!t){tip.style.display="none";return;}
+  tip.textContent=t.getAttribute("data-tip");
+  tip.style.display="block";
+  var x=e.clientX+14, y=e.clientY+14;
+  if(x+tip.offsetWidth>window.innerWidth-8) x=e.clientX-tip.offsetWidth-14;
+  if(y+tip.offsetHeight>window.innerHeight-8) y=e.clientY-tip.offsetHeight-14;
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+});
+/* ---------- chart helpers ---------- */
+function legend(el, labs, cols){
+  $(el).innerHTML = labs.map(function(l,i){return '<span><i style="background:'+cols[i]+'"></i>'+esc(l)+'</span>';}).join("");
+}
+function wrapLabel(txt, max){
+  var words=txt.split(" "), lines=[], cur="";
+  words.forEach(function(w){ if((cur+" "+w).trim().length>max && cur){lines.push(cur);cur=w;} else cur=(cur+" "+w).trim(); });
+  if(cur)lines.push(cur); return lines;
+}
+/* rows: [{label, tip, counts[], n}] */
+function stacked(rows, labs, cols, txts, favFrom, endLabel){
+  var W=780, LW=230, BW=470, RH=40, top=6, H=top+rows.length*RH+6;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Stacked bar chart">';
+  rows.forEach(function(r,i){
+	var y=top+i*RH, lines=wrapLabel(r.label,30);
+	s+='<g data-tip="'+esc(r.tip)+'" style="cursor:help">';
+	s+='<rect x="0" y="'+y+'" width="'+(LW-8)+'" height="'+(RH-8)+'" fill="transparent"/>';
+	lines.forEach(function(l,k){ s+='<text x="'+(LW-10)+'" y="'+(y+(RH-8)/2+4+(k-(lines.length-1)/2)*15)+'" text-anchor="end" font-size="13.5" font-weight="700" fill="#222222">'+esc(l)+'</text>'; });
+	s+='</g>';
+	var x=LW;
+	r.counts.forEach(function(c,j){
+  	if(!c)return;
+  	var w=BW*c/r.n;
+  	s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(RH-8)+'" fill="'+cols[j]+'" data-tip="'+esc(labs[j]+": "+c+" of "+r.n+" ("+pct(c,r.n)+"%)")+'"/>';
+  	if(w>=26) s+='<text x="'+(x+w/2)+'" y="'+(y+(RH-8)/2+5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+txts[j]+'" pointer-events="none">'+c+'</text>';
+  	x+=w;
+	});
+	var fav=0; for(var j=favFrom;j<r.counts.length;j++) fav+=r.counts[j];
+	s+='<text x="'+(LW+BW+10)+'" y="'+(y+(RH-8)/2+6)+'" font-size="17" font-weight="700" fill="#00355F" font-family="Georgia,serif">'+pct(fav,r.n)+'%</text>';
+  });
+  s+='</svg>';
+  if(endLabel) s+='<p class="desc" style="margin:4px 0 0;text-align:right">'+esc(endLabel)+'</p>';
+  return s;
+}
+function hbars(rows, max, ref){
+  var W=560, LW=230, BW=250, RH=38, top=4, H=top+rows.length*RH+20;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Average score bar chart">';
+  rows.forEach(function(r,i){
+	var y=top+i*RH, lines=wrapLabel(r.label,30), w=r.v===null?0:BW*r.v/max;
+	s+='<g data-tip="'+esc(r.tip)+'" style="cursor:help"><rect x="0" y="'+y+'" width="'+(LW-8)+'" height="'+(RH-8)+'" fill="transparent"/>';
+	lines.forEach(function(l,k){ s+='<text x="'+(LW-10)+'" y="'+(y+(RH-8)/2+4+(k-(lines.length-1)/2)*15)+'" text-anchor="end" font-size="13.5" font-weight="700" fill="#222222">'+esc(l)+'</text>'; });
+	s+='</g><rect x="'+LW+'" y="'+y+'" width="'+BW+'" height="'+(RH-8)+'" fill="#F0EFEB" rx="4"/>';
+	s+='<rect x="'+LW+'" y="'+y+'" width="'+w+'" height="'+(RH-8)+'" fill="'+(r.color||"#00355F")+'" rx="4"/>';
+	s+='<text x="'+(LW+w+6)+'" y="'+(y+(RH-8)/2+6)+'" font-size="16" font-weight="700" fill="#00355F" font-family="Georgia,serif">'+f2(r.v)+'</text>';
+  });
+  if(ref){ var rx=LW+BW*ref/max; s+='<line x1="'+rx+'" x2="'+rx+'" y1="0" y2="'+(H-16)+'" stroke="#222222" stroke-dasharray="4 4"/><text x="'+rx+'" y="'+(H-3)+'" font-size="11" text-anchor="middle" fill="#4A4A4A">'+ref+'</text>'; }
+  for(var t=1;t<=max;t++){ if(t===ref)continue; var tx=LW+BW*t/max; s+='<text x="'+tx+'" y="'+(H-3)+'" font-size="11" text-anchor="middle" fill="#4A4A4A">'+t+'</text>'; }
+  return s+'</svg>';
+}
+function columns(cats, vals, color, xTitle){
+  var W=520, H=250, L=36, B=46, T=16, max=Math.max.apply(null, vals.concat([1])), bw=(W-L-10)/cats.length;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Column chart">';
+  s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#4A4A4A"/>';
+  cats.forEach(function(c,i){
+	var h=(H-B-T)*vals[i]/max, x=L+i*bw+bw*0.15, w=bw*0.7, y=H-B-h;
+	s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(Array.isArray(color)?color[i]:color)+'" rx="4" data-tip="'+esc(c+": "+vals[i])+'"/>';
+	s+='<text x="'+(x+w/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#00355F" font-family="Georgia,serif">'+vals[i]+'</text>';
+	s+='<text x="'+(x+w/2)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="13" fill="#222222">'+esc(c)+'</text>';
+  });
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#4A4A4A">'+esc(xTitle)+'</text>';
+  return s+'</svg>';
+}
+var EMPTY='<div class="empty">No responses match these filters.</div>';
+/* ---------- compute ---------- */
+function condCounts(rs, k){var c=[0,0,0,0]; rs.forEach(function(r){c[r.c[k]]++;}); return c;}
+function reflCounts(rs){var c=[0,0,0,0,0]; rs.forEach(function(r){c[r.refl-1]++;}); return c;}
+function insights(rs){
+  var n=rs.length, out=[];
+  if(!n) return ["No responses match the current filters."];
+  var hi=rs.filter(function(r){return r.refl>=4;}).length, ra=avg(rs.map(function(r){return r.refl;}));
+  out.push(hi+" of "+n+" leaders ("+pct(hi,n)+"%) rated the reflection item a 4 or 5, with an average of "+f2(ra)+" out of 5. "+rs.filter(function(r){return r.refl===5;}).length+" gave it a 5.");
+  var st=COND.map(function(c,k){var cc=condCounts(rs,k); return {k:k, fav:cc[2]+cc[3], cc:cc, a:avg(rs.map(function(r){return r.c[k]+1;}))};});
+  var byFav=st.slice().sort(function(a,b){return b.fav-a.fav||b.a-a.a;});
+  var top=byFav[0], low=byFav[byFav.length-1];
+  out.push("\u201c"+COND[top.k].s+"\u201d is the condition leaders see most often: "+top.fav+" of "+n+" ("+pct(top.fav,n)+"%) said Most of the Time or Always (average "+f2(top.a)+" of 4).");
+  out.push("\u201c"+COND[low.k].s+"\u201d is the least present: only "+low.fav+" of "+n+" ("+pct(low.fav,n)+"%) said Most of the Time or Always, and "+low.cc[0]+" said Never.");
+  var all=n*5, alw=0, nev=0, som=0; rs.forEach(function(r){r.c.forEach(function(v){if(v===3)alw++; if(v===0)nev++; if(v===1)som++;});});
+  out.push("Across all "+all+" condition ratings, \u201cSometimes\u201d was the most common answer ("+som+", "+pct(som,all)+"%). \u201cAlways\u201d was chosen "+alw+" times and \u201cNever\u201d "+nev+" times.");
+  var weak=rs.filter(function(r){return nStrong(r)<=1;}).length;
+  out.push(weak+" of "+n+" leaders ("+pct(weak,n)+"%) rated no more than one of the five conditions as Most of the Time or Always.");
+  var tk=themeCounts(TAKE,rs)[0], nd=themeCounts(NEED,rs)[0];
+  if(tk && nd && tk.count && nd.count) out.push("The most common takeaway theme was \u201c"+tk.name+"\u201d ("+plural(tk.count,"response")+"). The most common support request was \u201c"+nd.name+"\u201d ("+plural(nd.count,"response")+").");
+  return out;
+}
+function themeCounts(F, rs){
+  var ids=new Set(rs.map(function(r){return r.id;}));
+  return F.map(function(t){return {name:t.name, count:t.ids.filter(function(i){return ids.has(i);}).length, quotes:t.quotes.filter(function(q){return ids.has(q.id);})};})
+      	.sort(function(a,b){return b.count-a.count;});
+}
+/* ---------- renderers ---------- */
+function renderKPIs(rs){
+  var n=rs.length, all=n*5, fav=0; rs.forEach(function(r){r.c.forEach(function(v){if(v>=2)fav++;});});
+  var hi=rs.filter(function(r){return r.refl>=4;}).length, ra=avg(rs.map(function(r){return r.refl;}));
+  var sc=new Set(rs.map(function(r){return r.school;})).size;
+  var k=[
+	["Total Responses", String(n), "Filtered from "+TOTAL],
+	["Reflection Score", n? f2(ra)+'<small> / 5</small>' : "n/a", "Meaningful opportunities to reflect"],
+	["Reflection Rated 4 or 5", n? pct(hi,n)+"%" : "n/a", hi+" of "+n+" leaders"],
+	["Conditions Strongly Present", n? pct(fav,all)+"%" : "n/a", "Most of the Time or Always, "+fav+" of "+all+" ratings"],
+	["Schools Represented", String(sc), "Of "+schools.length+" schools in the data"]
+  ];
+  $("kpis").innerHTML=k.map(function(x){return '<div class="kpi"><div class="cap">'+x[0]+'</div><div class="num">'+x[1]+'</div><div class="note">'+esc(x[2])+'</div></div>';}).join("");
+}
+function renderExec(rs){
+  var n=rs.length;
+  $("insights").innerHTML=insights(rs).map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+  if(!n){["chCond","chRefl","chAvg"].forEach(function(id){$(id).innerHTML=EMPTY;});return;}
+  $("chCond").innerHTML=stacked(COND.map(function(c,k){return {label:c.s, tip:COND_PREFIX+c.f, counts:condCounts(rs,k), n:n};}), CLAB, CCOL, CTXT, 2, "% = Most of the Time + Always");
+  var rc=reflCounts(rs);
+  $("chRefl").innerHTML='<div data-tip="'+esc(REFL_Q)+'">'+columns(RLAB, rc, RCOL, "Rating (number of leaders above each bar)")+'</div><p class="desc" style="margin:4px 0 0">'+(rc[3]+rc[4])+' of '+n+' ('+pct(rc[3]+rc[4],n)+'%) rated 4 or 5.</p>';
+  $("chAvg").innerHTML=hbars(COND.map(function(c,k){return {label:c.s, tip:COND_PREFIX+c.f, v:avg(rs.map(function(r){return r.c[k]+1;}))};}), 4, 3);
+}
+function renderCond(rs){
+  var n=rs.length;
+  if(!n){["chHeat","chHist","chReflCond"].forEach(function(id){$(id).innerHTML=EMPTY;});return;}
+  var sorted=rs.slice().sort(function(a,b){return sumC(b)-sumC(a)||b.refl-a.refl||a.id-b.id;});
+  var W=780, LW=250, CW=(W-LW-70)/5, RH=26, TH=58, H=TH+sorted.length*RH+4;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Heatmap of every response">';
+  COND.forEach(function(c,k){
+	var lines=wrapLabel(c.s,16), x=LW+k*CW+CW/2;
+	s+='<g data-tip="'+esc(COND_PREFIX+c.f)+'" style="cursor:help"><rect x="'+(LW+k*CW)+'" y="0" width="'+CW+'" height="'+(TH-6)+'" fill="transparent"/>';
+	lines.forEach(function(l,j){s+='<text x="'+x+'" y="'+(TH-10-(lines.length-1-j)*14)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#222222">'+esc(l)+'</text>';});
+	s+='</g>';
+  });
+  s+='<text x="'+(W-35)+'" y="'+(TH-10)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#222222" data-tip="'+esc(REFL_Q)+'">Reflect</text>';
+  sorted.forEach(function(r,i){
+	var y=TH+i*RH;
+	s+='<text x="'+(LW-10)+'" y="'+(y+17)+'" text-anchor="end" font-size="12.5" fill="#222222">#'+r.id+' '+esc(r.school)+'</text>';
+	r.c.forEach(function(v,k){
+  	s+='<rect x="'+(LW+k*CW+2)+'" y="'+(y+2)+'" width="'+(CW-4)+'" height="'+(RH-4)+'" rx="4" fill="'+CCOL[v]+'" data-tip="'+esc("#"+r.id+" "+r.school+": "+COND[k].s+" = "+CLAB[v])+'"/>';
+	});
+	s+='<rect x="'+(W-55)+'" y="'+(y+2)+'" width="40" height="'+(RH-4)+'" rx="4" fill="'+RCOL[r.refl-1]+'"/><text x="'+(W-35)+'" y="'+(y+17)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+RTXT[r.refl-1]+'">'+r.refl+'</text>';
+  });
+  $("chHeat").innerHTML=s+'</svg>';
+  var h=[0,0,0,0,0,0]; rs.forEach(function(r){h[nStrong(r)]++;});
+  $("chHist").innerHTML=columns(["0","1","2","3","4","5"], h, "#00355F", "Conditions rated Most of the Time or Always (number of leaders above each bar)");
+  var rows=rvals.map(function(v){var g=rs.filter(function(r){return r.refl===v;}); return {v:v,n:g.length,a:avg(g.map(sumC))};}).filter(function(g){return g.n;});
+  var t='<table><thead><tr><th>Reflection Rating</th><th>Responses</th><th>Avg. Conditions Score (1 to 4)</th></tr></thead><tbody>';
+  rows.forEach(function(g){t+='<tr><td>'+g.v+'</td><td>'+g.n+(g.n<5?' <span class="warn">Small n</span>':'')+'</td><td><strong>'+f2(g.a)+'</strong></td></tr>';});
+  $("chReflCond").innerHTML=t+'</tbody></table>';
+}
+function heatCell(v){ if(v===null)return '<span class="cell">n/a</span>'; var i=v>=3.5?3:v>=2.5?2:v>=1.5?1:0; return '<span class="cell" style="background:'+CCOL[i]+';color:'+CTXT[i]+'">'+f1(v)+'</span>'; }
+function renderSchool(rs){
+  if(!rs.length){$("schoolTbl").innerHTML=EMPTY;return;}
+  var groups={}; rs.forEach(function(r){(groups[r.school]=groups[r.school]||[]).push(r);});
+  var names=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length||a.localeCompare(b);});
+  var t='<table><thead><tr><th>School</th><th>Responses</th><th>Reflection (1 to 5)</th>'+COND.map(function(c){return '<th data-tip="'+esc(COND_PREFIX+c.f)+'">'+esc(c.s)+'</th>';}).join("")+'<th>% Most/Always</th></tr></thead><tbody>';
+  names.forEach(function(nm){
+	var g=groups[nm], fav=0; g.forEach(function(r){r.c.forEach(function(v){if(v>=2)fav++;});});
+	t+='<tr><td><strong>'+esc(nm)+'</strong></td><td>'+g.length+(g.length<5?' <span class="warn">Small n</span>':'')+'</td><td>'+f1(avg(g.map(function(r){return r.refl;})))+'</td>';
+	COND.forEach(function(c,k){t+='<td>'+heatCell(avg(g.map(function(r){return r.c[k]+1;})))+'</td>';});
+	t+='<td><strong>'+pct(fav,g.length*5)+'%</strong></td></tr>';
+  });
+  $("schoolTbl").innerHTML=t+'</tbody></table>';
+}
+function renderThemeList(el, F, rs, total){
+  if(!rs.length){$(el).innerHTML=EMPTY;return;}
+  var tc=themeCounts(F, rs), n=rs.length;
+  $(el).innerHTML=tc.map(function(t){
+	var q=t.quotes.slice(0,3).map(function(x){var r=R[x.id-1]; return '<blockquote>&ldquo;'+esc(x.text)+'&rdquo;<cite>Response #'+r.id+'</cite></blockquote>';}).join("");
+	if(!t.count) q='<p class="desc">No responses in the current filter.</p>';
+	else if(!t.quotes.length) q='<p class="desc">No representative quote falls inside the current filter.</p>';
+	return '<div class="theme"><div class="theme-head"><h3>'+esc(t.name)+'</h3><div class="bar" aria-hidden="true"><span style="width:'+pct(t.count,n)+'%"></span></div><div class="count">'+t.count+'<small style="font-size:13px"> / '+n+'</small></div></div>'+q+'</div>';
+  }).join("") + (el==="thNeed" && rs.some(function(r){return r.id===6;}) ? '<p class="desc">Not coded: 1 response (#6, &ldquo;Traditional guidance for teacher.&rdquo;) was too brief to assign a theme with confidence.</p>' : '');
+}
+function themesFor(F,id){return F.filter(function(t){return t.ids.indexOf(id)>-1;}).map(function(t){return t.name;});}
+var sortKey="id", sortDir=1;
+var COLS=[
+  {k:"id",l:"#",v:function(r){return r.id;}},
+  {k:"ts",l:"Submitted",v:function(r){return r.ts;}},
+  {k:"school",l:"School",v:function(r){return r.school;}},
+  {k:"raw",l:"School as Entered",v:function(r){return r.raw;}},
+  {k:"refl",l:"Reflection",v:function(r){return r.refl;},tip:REFL_Q}
+].concat(COND.map(function(c,k){return {k:"c"+k,l:c.s,v:function(r){return r.c[k];},tip:COND_PREFIX+c.f,cond:true};})).concat([
+  {k:"take",l:"Takeaways",v:function(r){return r.take;}},
+  {k:"need",l:"Support Needed",v:function(r){return r.need;}}
+]);
+function renderTable(rs){
+  var q=$("search").value.trim().toLowerCase();
+  var rows=rs.filter(function(r){
+	if(!q)return true;
+	var hay=[r.id,r.ts,r.school,r.raw,r.refl,r.take,r.need].concat(r.c.map(function(v){return CLAB[v];})).concat(themesFor(TAKE,r.id)).concat(themesFor(NEED,r.id)).join(" ").toLowerCase();
+	return hay.indexOf(q)>-1;
+  });
+  var col=COLS.filter(function(c){return c.k===sortKey;})[0];
+  rows.sort(function(a,b){var x=col.v(a), y=col.v(b); return (x<y?-1:x>y?1:a.id-b.id)*sortDir;});
+  $("tblCount").textContent="Showing "+rows.length+" of "+rs.length+" filtered responses";
+  if(!rows.length){$("allTbl").innerHTML=EMPTY;return;}
+  var t='<table><thead><tr>'+COLS.map(function(c){var ar=c.k===sortKey?(sortDir===1?" \u25B2":" \u25BC"):""; return '<th'+(c.tip?' data-tip="'+esc(c.tip)+'"':'')+' aria-sort="'+(c.k===sortKey?(sortDir===1?"ascending":"descending"):"none")+'"><button type="button" data-sort="'+c.k+'">'+esc(c.l)+ar+'</button></th>';}).join("")+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+	t+='<tr><td>'+r.id+'</td><td>'+esc(r.ts.replace("T"," "))+'</td><td>'+esc(r.school)+'</td><td>'+esc(r.raw)+'</td><td><span class="cell" style="background:'+RCOL[r.refl-1]+';color:'+RTXT[r.refl-1]+'">'+r.refl+'</span></td>';
+	r.c.forEach(function(v){t+='<td><span class="cell" style="background:'+CCOL[v]+';color:'+CTXT[v]+'">'+CLAB[v]+'</span></td>';});
+	t+='<td style="min-width:260px">'+esc(r.take)+'<div>'+themesFor(TAKE,r.id).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join("")+'</div></td>';
+	t+='<td style="min-width:260px">'+esc(r.need)+'<div>'+themesFor(NEED,r.id).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join("")+'</div></td></tr>';
+  });
+  $("allTbl").innerHTML=t+'</tbody></table>';
+}
+$("allTbl").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-sort]"); if(!b)return;
+  var k=b.getAttribute("data-sort"); if(k===sortKey) sortDir=-sortDir; else {sortKey=k; sortDir=1;}
+  renderTable(filtered());
+});
+$("search").addEventListener("input",function(){renderTable(filtered());});
+function render(){
+  var rs=filtered();
+  $("hdrTotal").textContent=TOTAL+" responses";
+  $("status").textContent= rs.length===TOTAL ? "Showing all responses" : "Showing "+rs.length+" of "+TOTAL+" responses";
+  renderKPIs(rs); renderExec(rs); renderCond(rs); renderSchool(rs);
+  renderThemeList("thTake", TAKE, rs); renderThemeList("thNeed", NEED, rs); renderTable(rs);
+}
+["fSchool","fRefl","fGL"].forEach(function(id){$(id).addEventListener("change",render);});
+$("reset").addEventListener("click",function(){$("fSchool").value="all";("fRefl").value="all";("fGL").value="all";$("search").value="";render();});
+/* tabs */
+var tabs=Array.from(document.querySelectorAll(".tab"));
+function activate(t){
+  tabs.forEach(function(x){var on=x===t; x.setAttribute("aria-selected",on?"true":"false"); x.tabIndex=on?0:-1; $(x.getAttribute("aria-controls")).classList.toggle("active",on);});
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click",function(){activate(t);});
+  t.addEventListener("keydown",function(e){
+	if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var j=(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length; tabs[j].focus(); activate(tabs[j]);}
+  });
+});
+/* copy insights */
+function toast(m){var t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display="none";},2200);}
+$("copy").addEventListener("click",function(){
+  var rs=filtered(), f=[];
+  if(("fSchool").value!=="all")f.push("School:"+("fSchool").value);
+  if(("fRefl").value!=="all")f.push("Reflectionrating:"+("fRefl").value);
+  if(("fGL").value!=="all")f.push("Grade-levelworkrating:"+CLAB[+("fGL").value]);
+  var txt="KCKPS AP Session 1 Feedback: Key Insights\n"+(f.length?"Filters: "+f.join("; ")+"\n":"All responses\n")+"Responses: "+rs.length+" of "+TOTAL+"\n\n"+insights(rs).map(function(x,i){return (i+1)+". "+x;}).join("\n");
+  function fallback(){
+	var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="absolute"; ta.style.left="-9999px";
+	document.body.appendChild(ta); ta.select(); var ok=false; try{ok=document.execCommand("copy");}catch(e){} document.body.removeChild(ta);
+	toast(ok?"Insights copied":"Copy blocked by the browser. Select the insights text and copy manually.");
+  }
+  window.__lastCopy=txt;
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(function(){toast("Insights copied");},fallback); } else fallback();
+});
+legend("lgCond", CLAB, CCOL); legend("lgHeat", CLAB, CCOL);
+render();
+})();
+</script>
+</body>
+</html>
+
